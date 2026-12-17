@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --left-top: #E86F14;
+      --left-bottom: #F7C699;
+      --right-top: #3B1C7A;
+      --right-bottom: #8A6FD1;
+      --btn-text: #2A2438;
+      --btn-inactive: #F8F5F2;
+      --btn-left-active: #F2C89A;
+      --btn-right-active: #D7CCF2;
+      --white: #FFFFFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #4a2a5a;
+    }
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      position: relative;
+      z-index: 2;
+      padding: 28px 24px;
+      text-align: center;
+      background: linear-gradient(90deg, #E8741A 0%, #D8682A 45%, #5A3298 55%, #4A2596 100%);
+    }
+    .topbar h1 {
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+    .split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 84px);
+    }
+    .panel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      overflow: hidden;
+    }
+    .panel-left {
+      background: linear-gradient(180deg, #ED7A1E 0%, #F3A45A 45%, #F7C699 100%);
+    }
+    .panel-right {
+      background: linear-gradient(180deg, #45208A 0%, #5A3AA8 45%, #8A6FD1 100%);
+    }
+    /* ambient shapes */
+    .panel-left::before,
+    .panel-left::after {
+      content: "";
+      position: absolute;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      transform: rotate(18deg);
+      pointer-events: none;
+    }
+    .panel-left::before {
+      width: 260px; height: 260px;
+      top: 8%; left: -40px;
+    }
+    .panel-left::after {
+      width: 180px; height: 180px;
+      bottom: 10%; right: 8%;
+      background: rgba(255, 210, 160, 0.18);
+      transform: rotate(-12deg);
+    }
+    .panel-right::before,
+    .panel-right::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .panel-right::before {
+      width: 320px; height: 320px;
+      top: 5%; right: -60px;
+      background: radial-gradient(circle at 30% 30%, rgba(210, 190, 255, 0.35), rgba(120, 90, 200, 0.0) 70%);
+    }
+    .panel-right::after {
+      width: 220px; height: 220px;
+      bottom: 12%; left: 10%;
+      background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.0) 72%);
+    }
+    .name-btn {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 1px solid rgba(42, 36, 56, 0.08);
+      background: var(--btn-inactive);
+      color: var(--btn-text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 28px;
+      min-width: 180px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(20, 16, 30, 0.10), 0 1px 2px rgba(20, 16, 30, 0.06);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      letter-spacing: 0.01em;
+    }
+    .name-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(20, 16, 30, 0.14), 0 2px 4px rgba(20, 16, 30, 0.08);
+    }
+    .name-btn:active {
+      transform: translateY(0);
+    }
+    .name-btn:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.9);
+      outline-offset: 3px;
+    }
+    .name-btn .arrow {
+      font-size: 1.05em;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+    .name-btn:hover .arrow { transform: translateX(3px); }
+
+    /* active states - distinct shades per side */
+    .panel-left .name-btn[aria-pressed="true"] {
+      background: var(--btn-left-active);
+      border-color: rgba(180, 90, 20, 0.25);
+      box-shadow: 0 6px 18px rgba(90, 40, 5, 0.22), 0 2px 4px rgba(90, 40, 5, 0.10);
+    }
+    .panel-right .name-btn[aria-pressed="true"] {
+      background: var(--btn-right-active);
+      border-color: rgba(70, 45, 140, 0.25);
+      box-shadow: 0 6px 18px rgba(30, 15, 70, 0.28), 0 2px 4px rgba(30, 15, 70, 0.12);
+    }
+    .panel-left .name-btn[aria-pressed="false"],
+    .panel-right .name-btn[aria-pressed="false"] {
+      opacity: 0.88;
+    }
+
+    @media (max-width: 700px) {
+      .split {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .panel {
+        min-height: 42vh;
+        padding: 56px 24px;
+      }
+      .topbar { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <h1>Family House</h1>
+    </header>
+    <main class="split" aria-label="Attendance">
+      <section class="panel panel-left">
+        <button type="button" class="name-btn" id="btn-left" aria-pressed="false" data-key="left">
+          <span class="label">Person 1</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </section>
+      <section class="panel panel-right">
+        <button type="button" class="name-btn" id="btn-right" aria-pressed="false" data-key="right">
+          <span class="label">Person 2</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var STORAGE_KEY = 'family-house-attendance';
+      var defaults = { left: false, right: false };
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { left: defaults.left, right: defaults.right };
+          var parsed = JSON.parse(raw);
+          return {
+            left: typeof parsed.left === 'boolean' ? parsed.left : defaults.left,
+            right: typeof parsed.right === 'boolean' ? parsed.right : defaults.right
+          };
+        } catch (e) {
+          return { left: defaults.left, right: defaults.right };
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          /* ignore storage errors */
+        }
+      }
+
+      function applyState(state) {
+        document.getElementById('btn-left').setAttribute('aria-pressed', String(state.left));
+        document.getElementById('btn-right').setAttribute('aria-pressed', String(state.right));
+      }
+
+      var state = loadState();
+      applyState(state);
+
+      document.querySelectorAll('.name-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-key');
+          state[key] = !state[key];
+          applyState(state);
+          saveState(state);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
