@@ -1,241 +1,313 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Family House</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --left-top: #E86F14;
-      --left-bottom: #F7C699;
-      --right-top: #3B1C7A;
-      --right-bottom: #8A6FD1;
-      --btn-text: #2A2438;
-      --btn-inactive: #F8F5F2;
-      --btn-left-active: #F2C89A;
-      --btn-right-active: #D7CCF2;
-      --white: #FFFFFF;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      background: #4a2a5a;
-    }
-    .page {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    .topbar {
-      position: relative;
-      z-index: 2;
-      padding: 28px 24px;
-      text-align: center;
-      background: linear-gradient(90deg, #E8741A 0%, #D8682A 45%, #5A3298 55%, #4A2596 100%);
-    }
-    .topbar h1 {
-      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--white);
-      text-transform: uppercase;
-    }
-    .split {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: calc(100vh - 84px);
-    }
-    .panel {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 48px 24px;
-      overflow: hidden;
-    }
-    .panel-left {
-      background: linear-gradient(180deg, #ED7A1E 0%, #F3A45A 45%, #F7C699 100%);
-    }
-    .panel-right {
-      background: linear-gradient(180deg, #45208A 0%, #5A3AA8 45%, #8A6FD1 100%);
-    }
-    /* ambient shapes */
-    .panel-left::before,
-    .panel-left::after {
-      content: "";
-      position: absolute;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.08);
-      transform: rotate(18deg);
-      pointer-events: none;
-    }
-    .panel-left::before {
-      width: 260px; height: 260px;
-      top: 8%; left: -40px;
-    }
-    .panel-left::after {
-      width: 180px; height: 180px;
-      bottom: 10%; right: 8%;
-      background: rgba(255, 210, 160, 0.18);
-      transform: rotate(-12deg);
-    }
-    .panel-right::before,
-    .panel-right::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .panel-right::before {
-      width: 320px; height: 320px;
-      top: 5%; right: -60px;
-      background: radial-gradient(circle at 30% 30%, rgba(210, 190, 255, 0.35), rgba(120, 90, 200, 0.0) 70%);
-    }
-    .panel-right::after {
-      width: 220px; height: 220px;
-      bottom: 12%; left: 10%;
-      background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.0) 72%);
-    }
-    .name-btn {
-      position: relative;
-      z-index: 1;
-      appearance: none;
-      border: 1px solid rgba(42, 36, 56, 0.08);
-      background: var(--btn-inactive);
-      color: var(--btn-text);
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 14px 28px;
-      min-width: 180px;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(20, 16, 30, 0.10), 0 1px 2px rgba(20, 16, 30, 0.06);
-      transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease, border-color 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      letter-spacing: 0.01em;
-    }
-    .name-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(20, 16, 30, 0.14), 0 2px 4px rgba(20, 16, 30, 0.08);
-    }
-    .name-btn:active {
-      transform: translateY(0);
-    }
-    .name-btn:focus-visible {
-      outline: 2px solid rgba(255, 255, 255, 0.9);
-      outline-offset: 3px;
-    }
-    .name-btn .arrow {
-      font-size: 1.05em;
-      line-height: 1;
-      transition: transform 0.2s ease;
-    }
-    .name-btn:hover .arrow { transform: translateX(3px); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Family House</title>
+<meta name="claude:search" content="A two-person home or away tracker for a family house. The screen is split down the middle, orange on the left and purple on the right. Each side shows a name, a large Home or Away status and the time of the last change, with one button to switch. A lit panel means someone is in; a dimmed panel means they are out. Similar to a simple family check-in board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #1C1428;
+    --night-text: #F4EFFA;
+    --night-muted: #CFC5E3;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--night);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--night);
+    color: var(--night-text);
+    overflow-x: hidden;
+  }
+  .page { min-height: 100dvh; display: flex; flex-direction: column; }
 
-    /* active states - distinct shades per side */
-    .panel-left .name-btn[aria-pressed="true"] {
-      background: var(--btn-left-active);
-      border-color: rgba(180, 90, 20, 0.25);
-      box-shadow: 0 6px 18px rgba(90, 40, 5, 0.22), 0 2px 4px rgba(90, 40, 5, 0.10);
-    }
-    .panel-right .name-btn[aria-pressed="true"] {
-      background: var(--btn-right-active);
-      border-color: rgba(70, 45, 140, 0.25);
-      box-shadow: 0 6px 18px rgba(30, 15, 70, 0.28), 0 2px 4px rgba(30, 15, 70, 0.12);
-    }
-    .panel-left .name-btn[aria-pressed="false"],
-    .panel-right .name-btn[aria-pressed="false"] {
-      opacity: 0.88;
-    }
+  /* Header: neutral roof over both sides, with a seam that lines up with the split */
+  .topbar {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 18px 28px 20px;
+    background: var(--night);
+  }
+  .topbar::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 4px;
+    background: linear-gradient(90deg, #E86F14 50%, #6B49C2 50%);
+  }
+  .topbar h1 { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.01em; }
+  .summary { font-size: 0.9375rem; font-weight: 500; color: var(--night-muted); }
 
-    @media (max-width: 700px) {
-      .split {
-        grid-template-columns: 1fr;
-        min-height: auto;
-      }
-      .panel {
-        min-height: 42vh;
-        padding: 56px 24px;
-      }
-      .topbar { padding: 24px 16px; }
-    }
-  </style>
+  .split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Panels: each carries its own palette; state flips between lit and dimmed */
+  .panel {
+    --ink: #2B1405;
+    --on-ink: #FFF1E3;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    color: var(--ink);
+    transition: color 0.35s ease;
+  }
+  .panel-left {
+    background: linear-gradient(180deg, #ED7A1E 0%, #F3A45A 50%, #F7C699 100%);
+  }
+  .panel-right {
+    --ink: #FFFFFF;
+    --on-ink: #2A1A55;
+    background: linear-gradient(180deg, #45208A 0%, #5A37A6 50%, #6B49C2 100%);
+  }
+  /* away layer: covers the lit gradient with a muted one */
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .panel-left::before  { background: linear-gradient(180deg, #A88F7B 0%, #BBA593 55%, #CDBDAE 100%); }
+  .panel-right::before { background: linear-gradient(180deg, #2E2748 0%, #3C3459 55%, #4A4166 100%); }
+  .panel[data-home="false"]::before { opacity: 1; }
+  .panel[data-home="false"] { --ink: #1F1710; }
+  .panel-right[data-home="false"] { --ink: #F4EFFA; }
+
+  /* the light in the window: a soft glow behind the status word when someone is in */
+  .panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+  .panel-left::after  { background: radial-gradient(60% 45% at 50% 46%, rgba(255, 236, 205, 0.75), rgba(255, 236, 205, 0) 70%); }
+  .panel-right::after { background: radial-gradient(60% 45% at 50% 46%, rgba(190, 165, 255, 0.45), rgba(190, 165, 255, 0) 70%); }
+  .panel[data-home="true"]::after { opacity: 1; }
+
+  .card {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+  .name {
+    width: 100%;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: inherit;
+    font: inherit;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 4px 8px;
+    cursor: text;
+    transition: border-color 0.2s ease;
+  }
+  .name:hover { border-bottom-color: color-mix(in srgb, currentColor 35%, transparent); }
+  .name:focus-visible { outline: none; border-bottom-color: currentColor; }
+  .status {
+    font-size: clamp(4rem, 13vw, 8.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-top: 10px;
+  }
+  .since { font-size: 0.9375rem; font-weight: 500; min-height: 1.4em; }
+
+  .toggle {
+    appearance: none;
+    margin-top: 22px;
+    min-width: 200px;
+    min-height: 54px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--on-ink);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+  }
+  /* when home, the button is the quieter option */
+  .panel[data-home="true"] .toggle { background: transparent; color: var(--ink); }
+  .panel[data-home="true"] .toggle:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+  .panel[data-home="false"] .toggle:hover { filter: brightness(1.12); }
+  .toggle:active { transform: scale(0.98); }
+  .toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+  @media (max-width: 700px) {
+    .topbar { padding: 16px 20px 18px; }
+    .split { grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(300px, 1fr)); }
+    .panel { padding: 32px 20px; }
+    .status { font-size: clamp(3.5rem, 20vw, 6rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
 </head>
 <body>
-  <div class="page">
-    <header class="topbar">
-      <h1>Family House</h1>
-    </header>
-    <main class="split" aria-label="Attendance">
-      <section class="panel panel-left">
-        <button type="button" class="name-btn" id="btn-left" aria-pressed="false" data-key="left">
-          <span class="label">Person 1</span>
-          <span class="arrow" aria-hidden="true">&rarr;</span>
-        </button>
-      </section>
-      <section class="panel panel-right">
-        <button type="button" class="name-btn" id="btn-right" aria-pressed="false" data-key="right">
-          <span class="label">Person 2</span>
-          <span class="arrow" aria-hidden="true">&rarr;</span>
-        </button>
-      </section>
-    </main>
-  </div>
-  <script>
-    (function () {
-      var STORAGE_KEY = 'family-house-attendance';
-      var defaults = { left: false, right: false };
+<div class="page">
+  <header class="topbar">
+    <h1>Family House</h1>
+    <p class="summary" id="summary" aria-live="polite">Nobody is home</p>
+  </header>
+  <main class="split" aria-label="Who is home">
+    <section class="panel panel-left" data-key="left" data-home="false" role="group">
+      <div class="card">
+        <input class="name" type="text" maxlength="24" value="Sara" aria-label="Name for the left side" autocomplete="off" spellcheck="false">
+        <p class="status">Away</p>
+        <p class="since"></p>
+        <button type="button" class="toggle">Mark as home</button>
+      </div>
+    </section>
+    <section class="panel panel-right" data-key="right" data-home="false" role="group">
+      <div class="card">
+        <input class="name" type="text" maxlength="24" value="Mahmood" aria-label="Name for the right side" autocomplete="off" spellcheck="false">
+        <p class="status">Away</p>
+        <p class="since"></p>
+        <button type="button" class="toggle">Mark as home</button>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+(function () {
+  var KEY = 'family-house-v2', OLD = 'family-house-attendance';
+  var sides = ['left', 'right'];
+  var fallback = { left: 'Sara', right: 'Mahmood' };
 
-      function loadState() {
-        try {
-          var raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return { left: defaults.left, right: defaults.right };
-          var parsed = JSON.parse(raw);
-          return {
-            left: typeof parsed.left === 'boolean' ? parsed.left : defaults.left,
-            right: typeof parsed.right === 'boolean' ? parsed.right : defaults.right
-          };
-        } catch (e) {
-          return { left: defaults.left, right: defaults.right };
-        }
-      }
+  function blank() {
+    return {
+      left:  { name: fallback.left,  home: false, since: null },
+      right: { name: fallback.right, home: false, since: null }
+    };
+  }
 
-      function saveState(state) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          /* ignore storage errors */
-        }
-      }
-
-      function applyState(state) {
-        document.getElementById('btn-left').setAttribute('aria-pressed', String(state.left));
-        document.getElementById('btn-right').setAttribute('aria-pressed', String(state.right));
-      }
-
-      var state = loadState();
-      applyState(state);
-
-      document.querySelectorAll('.name-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var key = btn.getAttribute('data-key');
-          state[key] = !state[key];
-          applyState(state);
-          saveState(state);
+  function load() {
+    var s = blank();
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        sides.forEach(function (k) {
+          var q = p && p[k];
+          if (!q) return;
+          if (typeof q.name === 'string' && q.name.trim()) s[k].name = q.name.slice(0, 24);
+          s[k].home = q.home === true;
+          s[k].since = typeof q.since === 'number' ? q.since : null;
         });
-      });
-    })();
-  </script>
+      } else {
+        var old = localStorage.getItem(OLD);
+        if (old) {
+          var po = JSON.parse(old);
+          sides.forEach(function (k) { s[k].home = po && po[k] === true; });
+        }
+      }
+    } catch (e) { /* storage unavailable: start fresh */ }
+    return s;
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+
+  function stamp(ts) {
+    var d = new Date(ts), now = new Date();
+    var t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    if (d.toDateString() === now.toDateString()) return t;
+    return d.toLocaleDateString([], { weekday: 'short' }) + ' ' + t;
+  }
+
+  var state = load();
+  var panels = {};
+  sides.forEach(function (k) {
+    var el = document.querySelector('.panel[data-key="' + k + '"]');
+    panels[k] = {
+      el: el,
+      name: el.querySelector('.name'),
+      status: el.querySelector('.status'),
+      since: el.querySelector('.since'),
+      btn: el.querySelector('.toggle')
+    };
+  });
+  var summary = document.getElementById('summary');
+
+  function renderSummary() {
+    var home = sides.filter(function (k) { return state[k].home; });
+    var text;
+    if (home.length === 0) text = 'Nobody is home';
+    else if (home.length === sides.length) text = 'Everyone is home';
+    else text = (state[home[0]].name.trim() || fallback[home[0]]) + ' is home';
+    summary.textContent = text;
+  }
+
+  function render(k) {
+    var s = state[k], p = panels[k];
+    p.el.setAttribute('data-home', String(s.home));
+    p.el.setAttribute('aria-label', s.name);
+    p.status.textContent = s.home ? 'Home' : 'Away';
+    p.since.textContent = s.since
+      ? (s.home ? 'Home since ' : 'Away since ') + stamp(s.since)
+      : 'No update yet';
+    p.btn.textContent = s.home ? 'Mark as away' : 'Mark as home';
+    if (document.activeElement !== p.name) p.name.value = s.name;
+  }
+
+  sides.forEach(function (k) {
+    var p = panels[k];
+    p.btn.addEventListener('click', function () {
+      state[k].home = !state[k].home;
+      state[k].since = Date.now();
+      render(k); renderSummary(); save();
+    });
+    p.name.addEventListener('input', function () {
+      state[k].name = p.name.value;
+      p.el.setAttribute('aria-label', p.name.value || fallback[k]);
+      renderSummary(); save();
+    });
+    p.name.addEventListener('blur', function () {
+      if (!p.name.value.trim()) state[k].name = fallback[k];
+      p.name.value = state[k].name;
+      renderSummary(); save();
+    });
+    p.name.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') p.name.blur();
+    });
+    render(k);
+  });
+  renderSummary();
+})();
+</script>
 </body>
 </html>
